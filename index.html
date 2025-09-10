@@ -229,15 +229,16 @@
     const sigImg = document.getElementById('signature-image');
     let signaturePad;
 
-    ffunction resizeCanvas() {
-  const ratio = Math.max(window.devicePixelRatio || 1, 1);
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * ratio;
-  canvas.height = 110 * ratio; // antes era 220
-  const ctx = canvas.getContext('2d');
-  ctx.scale(ratio, ratio);
-  if (signaturePad) signaturePad.clear();
-}
+   function resizeCanvas() {
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * ratio;
+      canvas.height = 110 * ratio;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(ratio, ratio);
+      if (signaturePad) signaturePad.clear();
+    }
+
 
     function initSignature() {
       resizeCanvas();
@@ -282,5 +283,6 @@
   </script>
 </body>
 </html>
+
 
 
