@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ordem de Serviço</title>
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --card: #fff;
+      --border: #ccc;
+      --ink: #222;
+      --brand: #28a745;
+      --brand-dark: #218838;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .container {
+      background: var(--card);
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      border: 1px solid var(--border);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 20px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .logo {
+      width: 100px;
+      height: auto;
+      margin-left: -80px;
+    }
+    .company-info h1 { margin: 0 0 6px 0; font-size: 20px; }
+    h2, h3 { text-align: center; margin: 16px 0; }
+    label { font-weight: bold; display: block; margin-top: 10px; }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .checklist label { font-weight: normal; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table, th, td { border: 1px solid #000; }
+    th, td { padding: 8px; text-align: left; }
+
+    .signature {
+      margin-top: 28px;
+    }
+    .signature h3 { margin-bottom: 10px; }
+    .sig-wrap { border: 1px solid #000; position: relative; }
+    #signature-canvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+      touch-action: none;
+      background: #fff;
+    }
+    .sig-actions { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+    .sig-actions button, .btn-print {
+      padding: 10px 16px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #fff;
+    }
+    .sig-actions button.danger { background: #dc3545; }
+    .btn-print { display: block; margin: 20px auto; font-size: 16px; }
+    .btn-print:hover { background: var(--brand-dark); }
+
+    .sig-image { display: none; max-width: 100%; margin-top: 8px; border: 1px dashed #999; }
+
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; }
+      .header { flex-direction: column; text-align: center; }
+      .logo { margin-left: 0; }
+    }
+
+    @media print {
+      body { background: #fff; margin: 0; }
+      .btn-print, .sig-actions { display: none !important; }
+      #signature-canvas { display: none; }
+      .sig-image { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="/img/logo.png" alt="Logo RMS TECH" class="logo" />
+      <div class="company-info">
+        <h1>Assistência Técnica RMS TECH</h1>
+        <p>CNPJ: 54.087.674/0001-02 | Tel: (11) 93466-3027</p>
+        <p>Via Expressa Mauri S Barufi, 166 - Centro - Jandira/SP</p>
+      </div>
+    </div>
+
+    <h2>Ordem de Serviço</h2>
+
+    <div class="row">
+      <div>
+        <label>Nome do Cliente</label>
+        <input type="text" />
+      </div>
+      <div>
+        <label>RG</label>
+        <input type="text" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Telefone</label>
+        <input type="text" />
+      </div>
+      <div>
+        <label>IMEI</label>
+        <input type="text" />
+      </div>
+    </div>
+
+    <label>Modelo</label>
+    <input type="text" />
+
+    <label>Defeito relatado</label>
+    <textarea rows="3"></textarea>
+
+    <label>Solução</label>
+    <textarea rows="3"></textarea>
+
+    <h3>Checklist do aparelho</h3>
+    <div class="checklist">
+      <label><input type="checkbox" /> Tela funcionando</label>
+      <label><input type="checkbox" /> Touch funcionando</label>
+      <label><input type="checkbox" /> Câmera funcionando</label>
+      <label><input type="checkbox" /> Bateria carregando</label>
+      <label><input type="checkbox" /> Alto-falante funcionando</label>
+      <label><input type="checkbox" /> Microfone funcionando</label>
+      <label><input type="checkbox" /> Wi-Fi funcionando</label>
+      <label><input type="checkbox" /> Botões funcionando</label>
+    </div>
+
+    <label style="margin-top:16px">Observações (estado de entrada do aparelho)</label>
+    <textarea id="obs-entrada" rows="3" placeholder="Ex.: Sem gaveta de chip, oxidado, sem tampa traseira, riscos na tela..."></textarea>
+
+    <h3>Serviços Realizados</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Qtd</th>
+          <th>Descrição</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="text" style="width:60px" /></td>
+          <td><input type="text" style="width:100%" /></td>
+          <td><input type="text" style="width:100%" /></td>
+        </tr>
+        <tr>
+          <td><input type="text" style="width:60px" /></td>
+          <td><input type="text" style="width:100%" /></td>
+          <td><input type="text" style="width:100%" /></td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align:right"><strong>Total:</strong></td>
+          <td><input type="text" style="width:100%" /></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="signature">
+      <h3>Assinatura Digital do Cliente</h3>
+      <div class="sig-wrap">
+        <canvas id="signature-canvas"></canvas>
+      </div>
+      <img id="signature-image" class="sig-image" alt="Assinatura capturada" />
+      <div class="sig-actions">
+        <button id="save-signature">Salvar assinatura</button>
+        <button id="clear-signature" class="danger">Limpar</button>
+      </div>
+      <p style="text-align:center; margin-top:8px; font-size:12px; color:#555">Assine com o dedo (celular) ou mouse (computador).</p>
+    </div>
+
+    <!-- Termo de Garantia -->
+    <div style="margin-top:40px; font-size:14px; line-height:1.5;">
+      <h3>Termo de Garantia</h3>
+      <p>
+        A assistência técnica RMS TECH garante os serviços prestados pelo prazo de <strong>90 (noventa) dias</strong>,
+        contados a partir da data da entrega do aparelho ao cliente, conforme previsto no artigo 26, II, do Código de Defesa do Consumidor.
+      </p>
+      <p>
+        A garantia cobre exclusivamente o serviço realizado e/ou a peça substituída. Não estão cobertos defeitos decorrentes de mau uso,
+        quedas, contato com líquidos, oxidação, violação do lacre de garantia, utilização de acessórios inadequados ou reparos realizados
+        por terceiros após a entrega.
+      </p>
+      <p>
+        Em caso de necessidade de acionamento da garantia, o cliente deverá apresentar esta ordem de serviço.
+      </p>
+    </div>
+
+    <button class="btn-print" onclick="prepareAndPrint()">Imprimir Ordem de Serviço</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.6/dist/signature_pad.umd.min.js"></script>
+  <script>
+    const canvas = document.getElementById('signature-canvas');
+    const sigImg = document.getElementById('signature-image');
+    let signaturePad;
+
+    function resizeCanvas() {
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * ratio;
+      canvas.height = 220 * ratio;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(ratio, ratio);
+      if (signaturePad) signaturePad.clear();
+    }
+
+    function initSignature() {
+      resizeCanvas();
+      signaturePad = new SignaturePad(canvas, { penColor: '#000' });
+      canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+      canvas.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    }
+
+    function saveSignatureToImage() {
+      if (!signaturePad || signaturePad.isEmpty()) {
+        alert('Por favor, faça a assinatura primeiro.');
+        return false;
+      }
+      const dataURL = canvas.toDataURL('image/png');
+      sigImg.src = dataURL;
+      sigImg.style.display = 'block';
+      return true;
+    }
+
+    function prepareAndPrint() {
+      const ok = saveSignatureToImage();
+      if (!ok) return;
+      window.print();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', initSignature);
+
+    document.getElementById('save-signature').addEventListener('click', saveSignatureToImage);
+    document.getElementById('clear-signature').addEventListener('click', () => {
+      if (signaturePad) signaturePad.clear();
+      sigImg.removeAttribute('src');
+      sigImg.style.display = 'none';
+    });
+
+    window.addEventListener('beforeprint', () => {
+      if (signaturePad && !signaturePad.isEmpty()) {
+        sigImg.src = canvas.toDataURL('image/png');
+        sigImg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
