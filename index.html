@@ -69,7 +69,7 @@
     .sig-wrap { border: 1px solid #000; position: relative; }
     #signature-canvas {
       width: 100%;
-      height: 220px;
+      height: 110px;
       display: block;
       touch-action: none;
       background: #fff;
@@ -229,15 +229,15 @@
     const sigImg = document.getElementById('signature-image');
     let signaturePad;
 
-    function resizeCanvas() {
-      const ratio = Math.max(window.devicePixelRatio || 1, 1);
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * ratio;
-      canvas.height = 220 * ratio;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(ratio, ratio);
-      if (signaturePad) signaturePad.clear();
-    }
+    ffunction resizeCanvas() {
+  const ratio = Math.max(window.devicePixelRatio || 1, 1);
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * ratio;
+  canvas.height = 110 * ratio; // antes era 220
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  if (signaturePad) signaturePad.clear();
+}
 
     function initSignature() {
       resizeCanvas();
@@ -282,4 +282,5 @@
   </script>
 </body>
 </html>
+
 
